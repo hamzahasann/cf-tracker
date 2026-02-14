@@ -1,0 +1,12 @@
+version: '3'
+
+services:
+  cf-tracker:
+    build: .
+    ports:
+      - "8000:8000"  # FastAPI
+      - "8501:8501"  # Streamlit
+    volumes:
+      - .:/app
+    environment:
+      - BACKEND_URL=http://localhost:8000 
